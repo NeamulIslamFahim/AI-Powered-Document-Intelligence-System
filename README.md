@@ -40,7 +40,7 @@ Press Ctrl+C to stop all services.
 
 ## Configuration
 
-All application settings are read from the root `.env` file. See [.env.example](.env.example) for the supported variables. The launcher prompts for the PostgreSQL password when it finds the default `CHANGE_ME` placeholder and saves the URL-encoded password in `.env`. Keep `.env` private; it is ignored by Git.
+All application settings are read from the root `.env` file. See [SETUP.md](SETUP.md) for the required database setting and optional configuration variables. The launcher prompts for the PostgreSQL password when it finds the default `CHANGE_ME` placeholder and saves the URL-encoded password in `.env`. Keep `.env` private; it is ignored by Git.
 
 FastEmbed downloads its model the first time embedding or semantic search is needed, then runs locally. No embedding API key or PostgreSQL vector extension is required. OCR requires Tesseract to be installed separately; set `TESSERACT_CMD` if its executable is not on `PATH`.
 

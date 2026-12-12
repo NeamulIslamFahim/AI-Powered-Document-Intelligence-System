@@ -23,21 +23,17 @@ On Windows, the launcher uses the Python 3.12 launcher command `py -3.12`. On ma
 
 ## 2. Configure environment
 
-Copy `.env.example` to `.env` in the project root.
+Create a `.env` file in the project root and add a PostgreSQL connection string. For a default local PostgreSQL installation, use:
 
-```powershell
-# Windows PowerShell
-Copy-Item .env.example .env
-```
-
-```sh
-# macOS/Linux
-cp .env.example .env
+```dotenv
+DATABASE_URL=postgresql+psycopg://postgres:CHANGE_ME@localhost:5432/document_intelligence
 ```
 
 Set `DATABASE_URL` to your local PostgreSQL database. The example URL uses the `postgres` user and the database `document_intelligence`; the starter password is `CHANGE_ME`. You may replace the placeholder yourself or let `npm start` prompt for the password with hidden input. Password characters are URL-encoded before the launcher saves the updated URL.
 
 Set `LLM_API_KEY` to a Groq API key for LLM-assisted extraction. This is optional; deterministic local extraction is used where supported if the key is absent or the service is unavailable. You can leave the other settings at their defaults for a local run. Set `TESSERACT_CMD` only if Tesseract is not available on `PATH`.
+
+Optional settings are `LLM_BASE_URL` (defaults to `https://api.groq.com/openai/v1`), `LLM_MODEL` (defaults to `openai/gpt-oss-120b`), `LOCAL_EMBEDDING_MODEL` (defaults to `BAAI/bge-small-en-v1.5`), `TESSERACT_CMD`, `MAX_FILE_SIZE_MB` (defaults to `50`), `MIN_EXTRACTION_CONFIDENCE` (defaults to `0.70`), `CORS_ORIGINS` (defaults to `http://localhost:3000`), and `API_AUTH_TOKEN` (unset by default).
 
 Do not commit `.env` or put secrets in frontend `NEXT_PUBLIC_*` variables.
 
