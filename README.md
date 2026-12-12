@@ -20,7 +20,7 @@ An invoice and document processing application with a Next.js interface, a FastA
 - Tesseract OCR for scanned PDFs and images
 - A Groq API key for LLM-assisted PDF/image extraction (optional; local parsing remains available)
 
-See [SETUP.md](SETUP.md) for installation, configuration, and troubleshooting steps.
+See the [Setup Guide (PDF)](SETUP.pdf) for installation, configuration, and troubleshooting steps. The Markdown source is also available in [SETUP.md](SETUP.md).
 
 ## Start the application
 
