@@ -45,11 +45,7 @@ Using a PostgreSQL shell or `psql`, create the database:
 psql -U postgres -d postgres -c "CREATE DATABASE document_intelligence;"
 ```
 
-If your PostgreSQL user, password, host, or port differs, update `DATABASE_URL` in `.env`. The backend creates tables and applies migrations automatically on startup. To initialize from the checked-in SQL schema manually, use:
-
-```sh
-psql -U postgres -d document_intelligence -f database/schema.sql
-```
+If your PostgreSQL user, password, host, or port differs, update `DATABASE_URL` in `.env`. The backend creates missing tables from its models on startup.
 
 ## 4. Install dependencies and start
 

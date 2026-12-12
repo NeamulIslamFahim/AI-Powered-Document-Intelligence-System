@@ -48,7 +48,7 @@ When `API_AUTH_TOKEN` is configured, the Next.js server proxy supplies `X-API-Ke
 
 ## Data and database
 
-PostgreSQL stores uploaded file bytes, extracted content, invoices, validation and audit data, embeddings, and processing jobs. On API startup, SQLAlchemy creates missing tables and the backend applies versioned migrations in `database/migrations/`. It also migrates legacy local uploads to PostgreSQL after verifying file size and SHA-256 hash.
+PostgreSQL stores uploaded file bytes, extracted content, invoices, validation and audit data, embeddings, and processing jobs. On API startup, SQLAlchemy creates missing tables from the backend models. It also migrates legacy local uploads to PostgreSQL after verifying file size and SHA-256 hash.
 
 Embeddings are stored as JSONB and ranked with cosine similarity in batches. This avoids an additional vector extension, though scans may become slow for large collections.
 
@@ -72,7 +72,6 @@ Each line must contain `source_text` and `expected`, with `expected` holding the
 
 ```text
 backend/       FastAPI API, extraction, OCR, validation, and worker
-database/      PostgreSQL schema and versioned migrations
 frontend/      Next.js application
 scripts/       Development launcher, test runner, and evaluation utilities
 tests/         Backend and frontend-proxy tests

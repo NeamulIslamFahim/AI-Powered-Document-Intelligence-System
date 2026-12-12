@@ -1,2 +1,0 @@
-ALTER TABLE documents ADD COLUMN IF NOT EXISTS file_data BYTEA;
-ALTER TABLE documents ALTER COLUMN file_path DROP NOT NULL;
